@@ -1,0 +1,39 @@
+<h2>Stock Form</h2>
+
+<div>
+    <label>Name:</label><br>
+    <input [(ngModel)]="stock.name" placeholder="Stock Name">
+</div>
+
+<br>
+
+<div>
+    <label>Code:</label><br>
+    <input [(ngModel)]="stock.code" placeholder="Stock Code">
+</div>
+
+<br>
+
+<div>
+    <label>Price:</label><br>
+    <input type="number" [(ngModel)]="stock.price">
+</div>
+
+<br>
+
+<div>
+    <label>Previous Price:</label><br>
+    <input type="number" [(ngModel)]="stock.previousPrice">
+</div>
+
+<br>
+
+<div>
+    <label>Exchange:</label><br>
+    <input [(ngModel)]="stock.exchange" placeholder="Exchange">
+</div>
+
+<br><br>
+
+<button (click)="save()">Save</button>
+<button (click)="close()">Cancel</button>

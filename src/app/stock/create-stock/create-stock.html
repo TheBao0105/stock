@@ -1,0 +1,69 @@
+<h2>Create Stock Form</h2>
+
+<div *ngIf="message">{{ message }}</div>
+<div class="form-group">
+  <form (ngSubmit)="createStock(stockForm)" #stockForm="ngForm">
+
+    <!-- Stock Name -->
+    <div class="stock-name">
+      <input type="text" placeholder="Stock Name" required name="stockName" #stockName="ngModel"
+        [(ngModel)]="stock.name">
+    </div>
+
+    <div *ngIf="stockName.touched && stockName.errors?.['required']">
+      Stock Name is Mandatory
+    </div>
+
+    <!-- Stock Code -->
+    <div class="stock-code">
+      <input type="text" placeholder="Stock Code" required minlength="2" name="stockCode" #stockCode="ngModel"
+        [(ngModel)]="stock.code">
+    </div>
+
+    <div *ngIf="stockCode.touched && stockCode.invalid">
+      <div *ngIf="stockCode.errors?.['required']">
+        Stock Code is Mandatory
+      </div>
+      <div *ngIf="stockCode.errors?.['minlength']">
+        Stock Code must be at least 2 characters
+      </div>
+    </div>
+
+    <!-- Stock Price -->
+    <div class="stock-price">
+      <input type="number" placeholder="Stock Price" name="stockPrice" required #stockPrice="ngModel"
+        [(ngModel)]="stock.price">
+    </div>
+
+    <div *ngIf="stockPrice.touched && stockPrice.invalid">
+      <div *ngIf="stockPrice.errors?.['required']">
+        Stock Price is Mandatory
+      </div>
+    </div>
+
+    <!-- Exchange -->
+    <div class="stock-exchange">
+      <select name="stockExchange" [(ngModel)]="stock.exchange">
+        <option *ngFor="let exchange of exchanges" [value]="exchange">
+          {{ exchange }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Confirm -->
+    <div class="stock-confirm">
+      <input type="checkbox" name="stockConfirm" [(ngModel)]="confirmed">
+      I confirm that the information provided above is accurate!
+    </div>
+
+    <!-- Button -->
+    <button [disabled]="!confirmed || stockForm.invalid" type="submit">
+      Create
+    </button>
+
+  </form>
+</div>
+
+<h4>Stock Name is: {{ stock | json }}</h4>
+<h4>Confirmed: {{ confirmed }}</h4>
+<h4>Exchanges: {{ exchanges }}</h4>

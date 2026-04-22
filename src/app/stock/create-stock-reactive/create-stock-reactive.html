@@ -1,0 +1,66 @@
+<h2>Create Stock ReactiveForm</h2>
+
+<div class="form-group">
+  <form [formGroup]="stockForm" (ngSubmit)="onSubmit()">
+
+    <div class="stock-name">
+      <input type="text" name="stockName" placeholder="Stock Name" formControlName="name">
+
+      <div *ngIf="stockForm.get('name')?.invalid &&
+                  (stockForm.get('name')?.dirty ||
+                   stockForm.get('name')?.touched)">
+        Name is required
+      </div>
+    </div>
+
+    <div class="stock-code">
+      <input type="text" placeholder="Stock Code" formControlName="code">
+
+      <div *ngIf="stockForm.get('code')?.invalid &&
+                  (stockForm.get('code')?.dirty ||
+                   stockForm.get('code')?.touched)">
+        Stock Code is required
+      </div>
+
+      <div *ngIf="stockForm.get('code')?.errors?.['minlength']">
+        Stock Code must be at least 2 characters
+      </div>
+    </div>
+
+    <div class="stock-price">
+      <input type="number" placeholder="Stock Price" formControlName="price">
+
+      <div *ngIf="stockForm.get('price')?.invalid &&
+                  (stockForm.get('price')?.dirty ||
+                   stockForm.get('price')?.touched)">
+        Stock Price is required
+      </div>
+
+      <div *ngIf="stockForm.get('price')?.errors?.['min']">
+        Stock Price must be positive
+      </div>
+    </div>
+    <div class="stock-exchange">
+      <select formControlName="exchange">
+        <option value="NYSE">NYSE</option>
+        <option value="NASDAQ">NASDAQ</option>
+        <option value="LSE">LSE</option>
+      </select>
+    </div>
+    <div class="stock-submit">
+      <label>
+        <input type="checkbox" formControlName="confirm">
+        I confirm that the information provided above is accurate!
+      </label>
+    </div>
+    <button type="submit" [disabled]="stockForm.invalid">
+      Submit
+    </button>
+    <!--  <button type="button" (click)="stockForm.reset()"> Reset </button> -->
+    <!-- <button type="button" (click)="loadStockFromServer()"> Simulate Stock Load From Server </button>
+    <button type="button" (click)="patchStockForm()">Patch Stock Form</button> -->
+  </form>
+</div>
+
+<p>Form Control value: {{ stockForm.value | json }}</p>
+<p>Form Control status: {{ stockForm.status | json }}</p>

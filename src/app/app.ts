@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+// import component con
+import { CreateStock } from './stock/create-stock/create-stock';
+import { CreateStockReactive } from './stock/create-stock-reactive/create-stock-reactive';
+import { StockList } from './stock/stock-list/stock-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [
+    CommonModule,
+    CreateStock,
+    CreateStockReactive,
+    StockList
+  ],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('stock');
+export class AppComponent {
+  title = 'Stock Market App';
 }
